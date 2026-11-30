@@ -383,6 +383,9 @@ HISTORIAL:
                  ocupados (173 libres), DMA en el peor caso ~91% de
                  7200 bytes. No se compartieron patrones; hay holgura.
                  V0.4.95.
+*       30/11/26 - La pausa ya no se encima en el cartel de oleada
+                 (ni en JEFE). Las estrellas siguen en movimiento
+                 durante la pausa. V0.4.96.
 
 PENDIENTES:
 *       Componer una intro real (pista XGM o un jingle corto bien hecho); la actual es un placeholder recortado
@@ -804,3 +807,6 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 
 **Auditoría punto 5: VRAM y DMA (30/11/2026, V0.4.95)**
 * Se midió antes de tocar el código: 247 de 420 tiles del motor de sprites ocupados al arrancar (y en todas las escenas), 173 libres. El jefe reserva 50 tiles (tortuga `maxNumTile` 50, Cookie 44), no 64. DMA NTSC: peor caso ~6590 de 7200 bytes (~91%), sobre todo porque las 21 naves enemigas auto-animan y cada 6 cuadros suben 2688 bytes. Compartir patrones ahorraría unos 103 tiles y ~2560 bytes de DMA, pero no se cambió el código: hay holgura y ese tipo de cambio ya dio problemas en la V0.4.90.
+
+**Pausa y cartel de oleada (30/11/2026, V0.4.96)**
+* Si pausabas al terminar una oleada, "PAUSED" se dibujaba encima de "OLEADA N" y se leía por ejemplo "OPAUSED3"; en un jefe también quedaba "JEFE". Ahora se borra todo el overlay (filas 10-22) antes de pintar la pausa, y al reanudar el cartel vuelve si el warp sigue. Las estrellas siguen moviéndose en pausa (solo scroll, sin coste extra de memoria), como pidió Alberto para no quemar un CRT.

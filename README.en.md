@@ -376,6 +376,8 @@ HISTORY:
                  (173 free), worst-case DMA about 91% of 7200 bytes.
                  Tile sharing was not applied; there is headroom.
                  V0.4.95.
+*       30/11/26 - Pause no longer overlaps the wave banner (or JEFE).
+                 The starfield still scrolls while paused. V0.4.96.
 
 TODO:
 *       Compose a real intro (XGM track or a proper short jingle); the current one is a trimmed placeholder
@@ -797,3 +799,6 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 
 **Audit point 5: VRAM and DMA (30/11/2026, V0.4.95)**
 * Measured before any code change: 247 of 420 sprite-engine tiles are reserved at boot (and in every scene), 173 free. The boss block is 50 tiles (turtle `maxNumTile` 50, Cookie 44), not 64. NTSC DMA worst case is about 6590 of 7200 bytes (~91%), mostly because the 21 enemies auto-animate and upload 2688 bytes every 6 frames. Sharing patterns would save about 103 tiles and ~2560 bytes of DMA, but the code was left alone: there is headroom, and this kind of VRAM change already caused the V0.4.90 regression.
+
+**Pause and wave banner (30/11/2026, V0.4.96)**
+* Pausing just as a wave ended drew "PAUSED" on top of "OLEADA N", leaving leftovers such as "OPAUSED3"; a boss intro also left "JEFE". The overlay (rows 10-22) is now cleared before the pause menu is drawn, and on resume the banner returns if the warp is still running. The starfield still scrolls while paused (vertical scroll only, no extra memory), as Alberto asked, to help avoid CRT burn-in.

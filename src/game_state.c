@@ -100,6 +100,10 @@ static void pauseGame() {
     gameState = STATE_PAUSED;
     player_stop();
     powerups_muteShieldSound();
+    /* Wipe the wave/boss banner first. hud_drawCentered only overwrites
+     * its own characters, so "PAUSED" on top of "OLEADA 3" left "OPAUSED3",
+     * and "JEFE" on the next row would also remain (V0.4.96). */
+    clearEndScreen();
     hud_drawCentered("PAUSED", 12);
     hud_drawCentered("GENS INVADERS " GAME_VERSION, 14);
     sprintf(line, "DIFFICULTY: %s", difficulty_name());

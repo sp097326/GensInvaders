@@ -3,6 +3,26 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-11-30 - Pausa no se encima en el cartel de oleada (AMH + Bimo) - V0.4.96
+
+### Corregido
+- Si se pausaba justo al terminar una oleada (o en la entrada de un
+  jefe), `pauseGame` dibujaba "PAUSED" en la fila 12 encima del cartel
+  "OLEADA N" sin borrar la línea. `hud_drawCentered` solo pisa sus
+  propios caracteres, así que "OLEADA 3" + "PAUSED" se leía "OPAUSED3",
+  y en una oleada de jefe también quedaba "JEFE" en la fila 13. Ahora
+  `pauseGame` llama a `clearEndScreen` (filas 10-22, 40 columnas) antes
+  de dibujar el menú de pausa. Al reanudar, si el warp sigue en curso,
+  se vuelve a pintar el cartel de oleada (y JEFE, si aplica).
+- Se revisaron el arranque (ola 1 y truco, sin cartel de warp), GAME
+  OVER y la entrada de nombre: ahí no se puede pausar, no hay el mismo
+  traslape.
+
+### Notas de juego
+- El fondo de estrellas sigue moviéndose en pausa (juego y warp): solo
+  actualiza el scroll vertical, no reserva memoria ni VRAM extra.
+  Alberto pidió dejarlo así; ayuda a evitar el quemado de un CRT.
+
 ## 2026-11-30 - Auditoría punto 5: VRAM y DMA (AMH + Bimo) - V0.4.95
 
 ### Medido (sin cambio de código)
