@@ -366,6 +366,8 @@ HISTORY:
 *       27/11/26 - The turtle takes damage in a column as wide as its
                  head (x 27-36), so a normal shot entering from below
                  counts. The rest of the shell stays armour. V0.4.92.
+*       30/11/26 - La Cookie's legs take damage: 24x46 core
+                 (x 20-43, y 8-53). The rockets stay armour. V0.4.93.
 
 TODO:
 *       Compose a real intro (XGM track or a proper short jingle); the current one is a trimmed placeholder
@@ -776,3 +778,6 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 **Turtle head-width damage column (27/11/2026, V0.4.92)**
 * A normal shot could not damage the turtle: it first hit the head and legs (y 44-63), outside the 24x36 shell core, and that counted as armour. The charged bolt still reached the core because it pierces.
 * Damage is now a column as wide as the head (x 27-36, 10 px). The rest of the shell stays armour. La Cookie has a similar issue at the feet (y 48-55) and was left unchanged.
+
+**La Cookie legs (30/11/2026, V0.4.93)**
+* The core ended at y 47, so a normal shot first hit the feet (y 48-53), which counted as armour. `BOSS_CORE_H` is now 46: damage in x 20-43, y 8-53, body and legs. The rockets still only spark.

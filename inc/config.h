@@ -69,7 +69,8 @@
 #define BOSS_W               64
 #define BOSS_H               56
 #define BOSS_CORE_W          24  /* body between the two rockets */
-#define BOSS_CORE_H          40  /* body below the ears, above the feet */
+#define BOSS_CORE_H          46  /* y 8-53: body plus both legs (V0.4.92 was 40, feet
+                                   * at y 48-53 blocked normal shots as armour) */
 #define BOSS_CORE_OX         20  /* (64-24)/2 */
 #define BOSS_CORE_OY          8
 #define BOSS_Y_MIN           28  /* just below the JEFE bar (row 2) */

@@ -372,6 +372,9 @@ HISTORIAL:
                  la cabeza (x 27-36), de modo que la bala normal que
                  entra por abajo sí cuenta. El resto del caparazón
                  sigue siendo blindaje. V0.4.92.
+*       30/11/26 - Las patas de La Cookie reciben daño: núcleo 24x46
+                 (x 20-43, y 8-53). Los cohetes siguen siendo
+                 blindaje. V0.4.93.
 
 PENDIENTES:
 *       Componer una intro real (pista XGM o un jingle corto bien hecho); la actual es un placeholder recortado
@@ -782,3 +785,6 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 **Columna de la cabeza de la tortuga (27/11/2026, V0.4.92)**
 * La bala normal no dañaba a la tortuga: chocaba primero con la cabeza y las patas (y 44-63), fuera del núcleo 24x36 del caparazón, y eso contaba como blindaje. El disparo cargado sí llegaba porque atraviesa.
 * Ahora daña una columna del ancho de la cabeza (x 27-36, 10 px). El resto del caparazón sigue siendo blindaje. La Cookie tiene un problema parecido en los pies (y 48-55) y no se tocó.
+
+**Patas de La Cookie (30/11/2026, V0.4.93)**
+* El núcleo terminaba en y 47 y la bala normal chocaba primero con los pies (y 48-53), que contaban como blindaje. Ahora `BOSS_CORE_H` es 46: daño en x 20-43, y 8-53, cuerpo y patas. Los cohetes siguen sacando chispa.

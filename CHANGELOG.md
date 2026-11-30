@@ -3,6 +3,16 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-11-30 - Patas de La Cookie reciben daño (AMH + Bimo) - V0.4.93
+
+### Corregido
+- El núcleo de La Cookie (x 20-43, y 8-47) terminaba arriba de sus
+  patas, así que la bala normal chocaba primero con los pies
+  (y 48-53, patas en x 22-27 y 36-40, medido en `imgboss.png`) y solo
+  sacaba chispa. `BOSS_CORE_H` pasa de 40 a 46: la zona de daño es
+  x 20-43, y 8-53 y cubre cuerpo y patas. Los cohetes y su fuego
+  siguen siendo blindaje. La tortuga (columna de la cabeza) no cambia.
+
 ## 2026-11-27 - Columna de la cabeza de la tortuga (AMH + Bimo) - V0.4.92
 
 ### Corregido
