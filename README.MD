@@ -379,6 +379,10 @@ HISTORIAL:
                  x 20-43, y 8-55): la bala que sube toca primero y 53-55
                  y antes contaba como blindaje. Truco: DISPARO RAPIDO
                  permanente en el menú del código. V0.4.94.
+*       30/11/26 - Auditoría punto 5: 247 de 420 tiles de sprites
+                 ocupados (173 libres), DMA en el peor caso ~91% de
+                 7200 bytes. No se compartieron patrones; hay holgura.
+                 V0.4.95.
 
 PENDIENTES:
 *       Componer una intro real (pista XGM o un jingle corto bien hecho); la actual es un placeholder recortado
@@ -797,3 +801,6 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 **Núcleo de La Cookie y truco de disparo rápido (30/11/2026, V0.4.94)**
 * Causa real de que las patas no recibieran daño: la bala normal sube 3 px por cuadro y se resuelve en el primer cuadro que toca la caja del jefe, siempre por el borde inferior (y 53-55). El núcleo terminaba en y 53, así que 2 de cada 3 disparos eran blindaje. Ahora `BOSS_CORE_H` es 48 (y 8-55) y un `_Static_assert` vigila que llegue al fondo del sprite.
 * Truco: después de ARRIBA ARRIBA ABAJO ABAJO IZQUIERDA DERECHA B A en el título, la opción `DISPARO RAPIDO: SI/NO` (IZQUIERDA, DERECHA o A para cambiar, START para jugar) deja RapidFire permanente, incluso tras perder una vida. Cuenta como práctica: no entra al TOP 5.
+
+**Auditoría punto 5: VRAM y DMA (30/11/2026, V0.4.95)**
+* Se midió antes de tocar el código: 247 de 420 tiles del motor de sprites ocupados al arrancar (y en todas las escenas), 173 libres. El jefe reserva 50 tiles (tortuga `maxNumTile` 50, Cookie 44), no 64. DMA NTSC: peor caso ~6590 de 7200 bytes (~91%), sobre todo porque las 21 naves enemigas auto-animan y cada 6 cuadros suben 2688 bytes. Compartir patrones ahorraría unos 103 tiles y ~2560 bytes de DMA, pero no se cambió el código: hay holgura y ese tipo de cambio ya dio problemas en la V0.4.90.

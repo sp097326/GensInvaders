@@ -372,6 +372,10 @@ HISTORY:
                  x 20-43, y 8-55): a rising shot first touches y 53-55,
                  which used to count as armour. Cheat: permanent
                  DISPARO RAPIDO in the code menu. V0.4.94.
+*       30/11/26 - Audit point 5: 247 of 420 sprite tiles in use
+                 (173 free), worst-case DMA about 91% of 7200 bytes.
+                 Tile sharing was not applied; there is headroom.
+                 V0.4.95.
 
 TODO:
 *       Compose a real intro (XGM track or a proper short jingle); the current one is a trimmed placeholder
@@ -790,3 +794,6 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 **La Cookie core and rapid-fire cheat (30/11/2026, V0.4.94)**
 * Real reason the legs took no damage: the normal shot rises 3 px per frame and is resolved on the first frame it touches the boss box, always at its bottom edge (y 53-55). The core ended at y 53, so 2 in 3 shots were armour. `BOSS_CORE_H` is now 48 (y 8-55) and a `_Static_assert` checks it reaches the sprite bottom.
 * Cheat: after UP UP DOWN DOWN LEFT RIGHT B A on the title, the `DISPARO RAPIDO: SI/NO` option (LEFT, RIGHT or A to toggle, START to play) keeps RapidFire on for the whole run, even after losing a life. It counts as practice: no TOP 5 entry.
+
+**Audit point 5: VRAM and DMA (30/11/2026, V0.4.95)**
+* Measured before any code change: 247 of 420 sprite-engine tiles are reserved at boot (and in every scene), 173 free. The boss block is 50 tiles (turtle `maxNumTile` 50, Cookie 44), not 64. NTSC DMA worst case is about 6590 of 7200 bytes (~91%), mostly because the 21 enemies auto-animate and upload 2688 bytes every 6 frames. Sharing patterns would save about 103 tiles and ~2560 bytes of DMA, but the code was left alone: there is headroom, and this kind of VRAM change already caused the V0.4.90 regression.

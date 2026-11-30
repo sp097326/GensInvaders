@@ -3,6 +3,44 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-11-30 - Auditoría punto 5: VRAM y DMA (AMH + Bimo) - V0.4.95
+
+### Medido (sin cambio de código)
+- Se midió el uso real de tiles de VRAM y la carga de DMA antes de
+  tocar el compartir patrones. Todos los sprites se reservan al
+  arrancar, así que título, oleadas normales, La Cookie y la tortuga
+  usan el mismo presupuesto (los ocultos siguen ocupando VRAM).
+- Motor de sprites (420 tiles de SGDK): ocupados 247, libres 173
+  (59% libre). Desglose: naves 24×4=96 (jugador + 2 fantasmas + 21
+  enemigos), balas 10, disparo cargado 9, brillo 4, explosión del
+  jugador 4, explosiones enemigas 24, escudo 16, flama 1, cápsula 1,
+  huesos 24, estrellas 8, jefe 50. Los números 50/44 salen de
+  `maxNumTile` de rescomp (tortuga 50, Cookie 44), no de 8×8=64; el
+  bloque del jefe reserva 50. Sprites de hardware: 56/80 con la
+  tortuga, 59/80 con Cookie (usa 7 sprites de VDP, la tortuga 4).
+- Tiles de usuario (planos, fuente y HUD): índices 16 a 1019 (~1004
+  tiles) antes de los 420 del motor; el título usa 2, el HUD 18 y el
+  fondo 3 (índices 1-3). Sobran unos 980. La fuente ocupa 96 al final.
+- DMA en NTSC: tope de SGDK 7200 bytes por VBlank. La tabla de
+  sprites son ~450-640 bytes cada cuadro. Las 21 naves enemigas
+  tienen auto-animación (6 cuadros por frame del sprite), así que
+  cada 6 cuadros suben 21×4×32=2688 bytes. La Cookie sube 44×32=1408
+  cada 8 cuadros; el escudo 512 cada 6 si está activo; 6 explosiones
+  hasta 768. El peor caso razonable (Cookie + naves + escudo + 6
+  explosiones + tabla) ronda 6590 bytes, ~91% del tope. El motor
+  retrasa la subida de tiles si no alcanza, así que no debería
+  corromper; como mucho se trabaría la animación. La tortuga no
+  anima (un solo cuadro).
+- Si se compartieran patrones: naves 72-92 tiles, balas 9, huesos 12,
+  estrellas 4, explosiones enemigas 6 si se precargan los 6 cuadros
+  (18 vs 24). En total unos 103 tiles y, sobre todo, ~2560 bytes
+  menos de DMA cada 6 cuadros (el peor caso bajaría a ~56%). No se
+  implementó: hay holgura de VRAM, el DMA queda bajo el tope y
+  compartir VRAM es el tipo de cambio que ya causó la regresión de
+  la V0.4.90. Se puede retomar si se añaden muchos sprites o si se
+  nota un tirón de animación o de audio en un cuadro lleno; lo más
+  rentable sería compartir las 21 naves enemigas.
+
 ## 2026-11-30 - Núcleo de La Cookie hasta abajo + truco de disparo rápido (AMH + Bimo) - V0.4.94
 
 ### Corregido
