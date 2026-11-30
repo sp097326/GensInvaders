@@ -3,6 +3,30 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-11-30 - Núcleo de La Cookie hasta abajo + truco de disparo rápido (AMH + Bimo) - V0.4.94
+
+### Corregido
+- En V0.4.93 las patas seguían sin recibir daño. Causa real: la bala
+  normal (8x8, sube 3 px por cuadro) se resuelve en el primer cuadro en
+  que toca la caja del jefe (64x56), y viniendo de abajo eso siempre
+  ocurre en el borde inferior: la parte de arriba de la bala queda en
+  y 53, 54 o 55. El núcleo terminaba en y 53, así que en 2 de cada 3
+  disparos ese primer cuadro caía en la franja y 54-55 (solo hay fuego
+  de los cohetes) y contaba como blindaje: chispa y bala destruida,
+  aunque apuntaras a las patas o a la panza. `BOSS_CORE_H` pasa a 48:
+  el núcleo va de x 20-43, y 8-55, hasta el borde inferior del sprite,
+  igual que la columna de la tortuga. Se agregó un `_Static_assert` en
+  `boss.c` que rompe la compilación si el núcleo deja de llegar abajo.
+
+### Agregado
+- Truco de disparo rápido permanente. Tras el código de título
+  (ARRIBA ARRIBA ABAJO ABAJO IZQUIERDA DERECHA B A) aparece, debajo de
+  OLEADA INICIAL, la opción `DISPARO RAPIDO: NO/SI`; se cambia con
+  IZQUIERDA, DERECHA o A, y START inicia. Con SI, RapidFire está activo
+  toda la partida, con la barra RF llena, y vuelve tras perder una
+  vida. Esas partidas cuentan como práctica (no entran al TOP 5). Sin
+  el truco el juego no cambia.
+
 ## 2026-11-30 - Patas de La Cookie reciben daño (AMH + Bimo) - V0.4.93
 
 ### Corregido

@@ -12,6 +12,9 @@ void powerups_hide(void);
 void powerups_update(u16 frozen);
 void powerups_deactivate(void);
 u16  powerups_isOn(void);
+/* Title cheat: RapidFire never runs out this run, and comes back after a
+ * death. 0 = normal play (the default). */
+void powerups_setRapidForever(u16 on);
 /* Try to spawn a RapidFire capsule at the destroyed enemy. No-op if one
  * is already falling. The caller skips this when the kill cleared the wave. */
 void powerups_tryDrop(s16 x, s16 y);

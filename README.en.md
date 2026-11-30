@@ -368,6 +368,10 @@ HISTORY:
                  counts. The rest of the shell stays armour. V0.4.92.
 *       30/11/26 - La Cookie's legs take damage: 24x46 core
                  (x 20-43, y 8-53). The rockets stay armour. V0.4.93.
+*       30/11/26 - La Cookie's core reaches the sprite bottom (24x48,
+                 x 20-43, y 8-55): a rising shot first touches y 53-55,
+                 which used to count as armour. Cheat: permanent
+                 DISPARO RAPIDO in the code menu. V0.4.94.
 
 TODO:
 *       Compose a real intro (XGM track or a proper short jingle); the current one is a trimmed placeholder
@@ -639,7 +643,7 @@ Everything below was done on Nov 18, 2026. Details are in `CHANGELOG.md`.
 
 **Boss: new sprite and second attack (18/11/2026)**
 * Temporary art from Alberto: `res/tiles/imgboss.png`, 64x56 with 2 frames (the rocket flames flicker). It loads its own palette into PAL2 during the boss wave and the background palette is restored afterwards. A core hit tints the body red, because a white flash did not show on the cream body.
-* Hitbox: only the central body (24x40 at offset 20,8) takes damage; the rockets block shots. The vertical roam was reduced (Y 28 to 56) because the sprite is more than twice as tall.
+* Hitbox: only the central body (24x40 at offset 20,8; 24x48 down to the sprite bottom since V0.4.94) takes damage; the rockets block shots. The vertical roam was reduced (Y 28 to 56) because the sprite is more than twice as tall.
 * Second attack: a fan of 3 diagonal bullets aimed toward the player. Above 50% HP it is picked at random (1 in 4 volleys); at 50% or less it always alternates with the normal volley. Enemy bullets now have horizontal speed (`bullets_shootEnemyXYV`). Tuning lives in BOSS_FAN_* in inc/config.h.
 * To do: dedicated sprites for the boss shots.
 
@@ -781,3 +785,8 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 
 **La Cookie legs (30/11/2026, V0.4.93)**
 * The core ended at y 47, so a normal shot first hit the feet (y 48-53), which counted as armour. `BOSS_CORE_H` is now 46: damage in x 20-43, y 8-53, body and legs. The rockets still only spark.
+
+
+**La Cookie core and rapid-fire cheat (30/11/2026, V0.4.94)**
+* Real reason the legs took no damage: the normal shot rises 3 px per frame and is resolved on the first frame it touches the boss box, always at its bottom edge (y 53-55). The core ended at y 53, so 2 in 3 shots were armour. `BOSS_CORE_H` is now 48 (y 8-55) and a `_Static_assert` checks it reaches the sprite bottom.
+* Cheat: after UP UP DOWN DOWN LEFT RIGHT B A on the title, the `DISPARO RAPIDO: SI/NO` option (LEFT, RIGHT or A to toggle, START to play) keeps RapidFire on for the whole run, even after losing a life. It counts as practice: no TOP 5 entry.

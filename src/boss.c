@@ -57,6 +57,13 @@ typedef struct {
     s16 homeY;                         /* roam centre / patrol height */
 } BossKind;
 
+/* Debug check (V0.4.94): a normal shot is resolved on the first frame it
+ * touches the boss box, always at the bottom edge when it rises from
+ * below. The Cookie core must reach the sprite bottom or that frame is
+ * armour and the feet and belly can never be hit. */
+_Static_assert(BOSS_CORE_OY + BOSS_CORE_H == BOSS_H,
+               "La Cookie core must reach the sprite bottom");
+
 static const BossKind kindCookie = {
     &mothership, BOSS_W, BOSS_H,
     BOSS_CORE_OX, BOSS_CORE_OY, BOSS_CORE_W, BOSS_CORE_H,

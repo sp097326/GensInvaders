@@ -22,6 +22,7 @@ static u16 killsSinceDrop = 0;
 static u16 powerupTimer = 0;
 static u16 rapidDuration = 0;
 static bool powerOn = 0;
+static u16 rapidForever = 0;  /* title cheat, set per run */
 
 static Sprite* shieldSpr = NULL;
 static u16 shieldActive = 0;
@@ -355,8 +356,19 @@ void powerups_deactivate(void) {
     rapidRefreshHud(1);
 }
 
+void powerups_setRapidForever(u16 on) {
+    rapidForever = on ? 1 : 0;
+    if (rapidForever) grantRapidFire();
+}
+
 void powerups_update(u16 frozen) {
-    if (powerOn) {
+    if (rapidForever) {
+        /* Permanent cheat: keep RapidFire on (and restore it after a death).
+         * The timer is not run down, even during a warp. */
+        if (!powerOn) grantRapidFire();
+        else powerupTimer = rapidDuration;
+        rapidRefreshHud(0);
+    } else if (powerOn) {
         if (powerupTimer > 0 && !frozen) {
             powerupTimer--;
         }

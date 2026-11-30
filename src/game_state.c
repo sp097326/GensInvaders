@@ -204,6 +204,15 @@ static void processInput(void) {
             }
             return;
         }
+        if (title_cursor() == TITLE_OPT_RAPID && title_cheatUnlocked()) {
+            if ((state & BUTTON_LEFT & changed) || (state & BUTTON_RIGHT & changed) ||
+                (state & BUTTON_A & changed)) {
+                title_toggleRapidCheat();
+            } else if (state & BUTTON_START & changed) {
+                startGameFromMenu();
+            }
+            return;
+        }
         if (title_cursor() == TITLE_OPT_SCORES) {
             if ((state & BUTTON_START & changed) || (state & BUTTON_A & changed)) {
                 title_showScores();
@@ -410,7 +419,10 @@ static void resetGame() {
     player_reset();
 
     difficulty_beginMatchAt(title_startWave());
-    practiceRun = (title_startWave() > 1) ? 1 : 0;
+    /* A cheat run (start wave > 1 or permanent RapidFire) is practice:
+     * it is not saved to the TOP 5. */
+    practiceRun = (title_startWave() > 1 || title_rapidCheat()) ? 1 : 0;
+    powerups_setRapidForever(title_rapidCheat());
     stopWaveWarp();
     /* Wave 1 (and a cheat start) begin in place, with no warp. A boss
      * start wave spawns the mothership already on screen. */

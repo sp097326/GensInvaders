@@ -375,6 +375,10 @@ HISTORIAL:
 *       30/11/26 - Las patas de La Cookie reciben daño: núcleo 24x46
                  (x 20-43, y 8-53). Los cohetes siguen siendo
                  blindaje. V0.4.93.
+*       30/11/26 - Núcleo de La Cookie hasta el borde inferior (24x48,
+                 x 20-43, y 8-55): la bala que sube toca primero y 53-55
+                 y antes contaba como blindaje. Truco: DISPARO RAPIDO
+                 permanente en el menú del código. V0.4.94.
 
 PENDIENTES:
 *       Componer una intro real (pista XGM o un jingle corto bien hecho); la actual es un placeholder recortado
@@ -646,7 +650,7 @@ Todo lo siguiente se hizo el 18 de noviembre de 2026. Los detalles están en `CH
 
 **Jefe: nuevo sprite y segundo disparo (18/11/2026)**
 * Sprite temporal de Alberto: `res/tiles/imgboss.png`, 64x56 con 2 cuadros (el fuego de los cohetes parpadea). Usa su propia paleta en PAL2 durante la oleada del jefe y al terminar se restaura la del fondo. Al golpear el núcleo el cuerpo se tiñe de rojo, porque un destello blanco no se notaba sobre el color crema.
-* Hitbox: solo el cuerpo central (24x40, desplazado 20,8) recibe daño; los cohetes bloquean los disparos. El recorrido vertical se redujo (Y 28 a 56) porque el sprite mide más del doble de alto.
+* Hitbox: solo el cuerpo central (24x40, desplazado 20,8; desde V0.4.94 es 24x48, hasta el borde inferior) recibe daño; los cohetes bloquean los disparos. El recorrido vertical se redujo (Y 28 a 56) porque el sprite mide más del doble de alto.
 * Segundo ataque: abanico de 3 balas diagonales dirigido hacia el jugador. Con más del 50% de vida sale al azar (1 de cada 4 disparos); con 50% o menos alterna siempre con la ráfaga normal. Para esto las balas enemigas ahora tienen velocidad horizontal (`bullets_shootEnemyXYV`). Los ajustes están en BOSS_FAN_* en inc/config.h.
 * Pendiente: sprites propios para los disparos del jefe.
 
@@ -788,3 +792,8 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 
 **Patas de La Cookie (30/11/2026, V0.4.93)**
 * El núcleo terminaba en y 47 y la bala normal chocaba primero con los pies (y 48-53), que contaban como blindaje. Ahora `BOSS_CORE_H` es 46: daño en x 20-43, y 8-53, cuerpo y patas. Los cohetes siguen sacando chispa.
+
+
+**Núcleo de La Cookie y truco de disparo rápido (30/11/2026, V0.4.94)**
+* Causa real de que las patas no recibieran daño: la bala normal sube 3 px por cuadro y se resuelve en el primer cuadro que toca la caja del jefe, siempre por el borde inferior (y 53-55). El núcleo terminaba en y 53, así que 2 de cada 3 disparos eran blindaje. Ahora `BOSS_CORE_H` es 48 (y 8-55) y un `_Static_assert` vigila que llegue al fondo del sprite.
+* Truco: después de ARRIBA ARRIBA ABAJO ABAJO IZQUIERDA DERECHA B A en el título, la opción `DISPARO RAPIDO: SI/NO` (IZQUIERDA, DERECHA o A para cambiar, START para jugar) deja RapidFire permanente, incluso tras perder una vida. Cuenta como práctica: no entra al TOP 5.

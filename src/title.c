@@ -19,6 +19,7 @@ static u16 titlePulseTick = 0;
 static u16 titleScoresView = 0;
 static u16 cheatUnlocked = 0;
 static u16 startWave = 1;
+static u16 rapidCheat = 0;
 static u16 codeStep = 0;
 static u16 codeTimer = 0;
 static u16 codeFlash = 0;
@@ -149,7 +150,7 @@ void title_drawMenu() {
     char line[32];
     u16 row;
     titleScoresView = 0;
-    for (row = 15; row <= 23; row++) VDP_clearText(0, row, 40);
+    for (row = 15; row <= 25; row++) VDP_clearText(0, row, 40);
     hud_drawCentered(GAME_VERSION, 15);
     sprintf(line, "%c START GAME (INICIAR)", (titleCursor == TITLE_OPT_START) ? '>' : ' ');
     hud_drawCentered(line, 17);
@@ -161,6 +162,9 @@ void title_drawMenu() {
         sprintf(line, "%c OLEADA INICIAL: %02u",
             (titleCursor == TITLE_OPT_WAVE) ? '>' : ' ', startWave);
         hud_drawCentered(line, 23);
+        sprintf(line, "%c DISPARO RAPIDO: %s",
+            (titleCursor == TITLE_OPT_RAPID) ? '>' : ' ', rapidCheat ? "SI" : "NO");
+        hud_drawCentered(line, 25);
     }
     if (codeFlash > 0) {
         hud_drawCentered("TRUCO ACTIVADO", 13);
@@ -205,7 +209,7 @@ void title_updatePulse() {
 void title_showScores(void) {
     u16 row;
     titleScoresView = 1;
-    for (row = 15; row <= 23; row++) VDP_clearText(0, row, 40);
+    for (row = 15; row <= 25; row++) VDP_clearText(0, row, 40);
     hud_drawCentered("TOP 5", 15);
     scores_drawTable(16, -1);
     hud_drawCentered("PRESS START", 22);
@@ -243,11 +247,21 @@ void title_setCursor(u16 cursor) {
 }
 
 u16 title_optionCount(void) {
-    return cheatUnlocked ? (TITLE_OPT_WAVE + 1) : TITLE_OPT_COUNT;
+    return cheatUnlocked ? (TITLE_OPT_RAPID + 1) : TITLE_OPT_COUNT;
 }
 
 u16 title_cheatUnlocked(void) {
     return cheatUnlocked;
+}
+
+u16 title_rapidCheat(void) {
+    return cheatUnlocked ? rapidCheat : 0;
+}
+
+void title_toggleRapidCheat(void) {
+    if (!cheatUnlocked) return;
+    rapidCheat = rapidCheat ? 0 : 1;
+    title_drawMenu();
 }
 
 u16 title_startWave(void) {

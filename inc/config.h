@@ -69,8 +69,11 @@
 #define BOSS_W               64
 #define BOSS_H               56
 #define BOSS_CORE_W          24  /* body between the two rockets */
-#define BOSS_CORE_H          46  /* y 8-53: body plus both legs (V0.4.92 was 40, feet
-                                   * at y 48-53 blocked normal shots as armour) */
+#define BOSS_CORE_H          48  /* y 8-55, down to the sprite bottom (V0.4.94).
+                                   * A shot rising from below first touches the
+                                   * boss box at y 53-55 (3 px/frame); a core
+                                   * that stopped above y 55 turned that first
+                                   * frame into an armour spark. */
 #define BOSS_CORE_OX         20  /* (64-24)/2 */
 #define BOSS_CORE_OY          8
 #define BOSS_Y_MIN           28  /* just below the JEFE bar (row 2) */
