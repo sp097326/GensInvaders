@@ -3,6 +3,25 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-11-30 - Etapa 0.5 (AMH + Bimo) - V0.5.98
+
+### Cambiado
+- El prefijo de versión pasa de 0.4 a 0.5 (`run.bat`, `build.sh` y el
+  respaldo en `inc/game.h`). El último número sigue siendo el total de
+  commits (`git rev-list --count HEAD`), no se reinicia, así que esta
+  es V0.5.98 (la última de 0.4 fue V0.4.97). Si falta `version.h`, el
+  juego muestra `V0.5.DEV`.
+
+### Notas
+- La auditoría de la etapa 0.4 queda cerrada: el punto 5 (VRAM/DMA, sin
+  compartir patrones por ahora) y el punto 6 (title_clear, tamaño de la
+  ROM, Intro.wav) están documentados en V0.4.95-97. Compartir tiles se
+  retoma cuando cambien o se agreguen sprites.
+- `Intro.wav` se queda en el repo como master (8.5 MB; el build usa
+  `intro_short.wav`). En PENDIENTES quedó una nota para, en la versión
+  de release 1.0.xx, revisar de nuevo si se elimina, sin reescribir el
+  historial de git.
+
 ## 2026-11-30 - Auditoría punto 6: limpieza (AMH + Bimo) - V0.4.97
 
 ### Corregido

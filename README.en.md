@@ -28,10 +28,11 @@ From the project folder:
 The ROM ends up in `out/rom.bin` (384 KB; 393,216 bytes).
 
 To play it, run `run.bat` from the project root (or `run.bat build` to compile first).
-`run.bat build` also writes `src/version.h` with the version `V0.4.xx`, where xx is the
-total number of git commits (`git rev-list --count HEAD`); the 0.2 prefix marks this
-stage of the game, and the last number is not reset. Build after committing so the
-version matches GitHub. If `version.h` is missing, the game shows `V0.3.DEV`.
+`run.bat build` also writes `src/version.h` with the version `V0.5.xx`, where xx is the
+total number of git commits (`git rev-list --count HEAD`); the 0.5 prefix marks this
+stage of the game, and the last number is not reset (V0.4.97 was the last of 0.4;
+this stage starts at V0.5.98). Build after committing so the
+version matches GitHub. If `version.h` is missing, the game shows `V0.5.DEV`.
 It opens the ROM in BlastEm 0.6.2, installed at `C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe`.
 BlastEm default keys: arrows = D-pad, S = B (shoot), D = C (shield), Enter = START.
 Note: the line `Error 127 (ignored)` during linking is a known SGDK/LTO quirk on Windows and
@@ -47,7 +48,7 @@ Requirements (macOS, Apple Silicon):
 
 From the project folder:
 
-    ./build.sh build        # writes src/version.h (same V0.4.xx as run.bat) and compiles
+    ./build.sh build        # writes src/version.h (same V0.5.xx as run.bat) and compiles
     ./build.sh run          # opens out/rom.bin in BlastEm (or Genesis Plus)
     ./build.sh clean        # removes out/
     ./build.sh build run    # commands can be chained; no argument = run
@@ -382,8 +383,13 @@ HISTORY:
                  the README now says 384 KB (it used to say 256 KB).
                  `Intro.wav` (8.5 MB) stays in the repo and is not in
                  the ROM. V0.4.97.
+*       30/11/26 - Move to the 0.5 stage: the version is V0.5.xx, xx is
+                 still the total commit count (this is V0.5.98). The 0.4
+                 audit is closed. Intro.wav stays; at 1.0.xx review again
+                 whether to remove it.
 
 TODO:
+*       At the 1.0.xx release, review again whether to remove `res/music/Intro.wav` from the repo (8.5 MB master; the build uses `intro_short.wav`; do not rewrite git history).
 *       Compose a real intro (XGM track or a proper short jingle); the current one is a trimmed placeholder
 *       Start a list of where to take the base "game" to make something better, here's some ideas:
         - [Done 12/11/26] Add more enemies, control a second row.
@@ -811,3 +817,7 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 * `title_clear` wiped plane A twice (`VDP_clearTileMapRect`, then 28 rows of `VDP_clearText`). A single plane-A clear is enough (the logo and the menu both live there).
 * The README claimed the ROM was 256 KB; current `out/rom.bin` is 384 KB (393,216 bytes).
 * `res/music/Intro.wav` (8,857,980 bytes, about 8.5 MB) is the 30 s master. The build uses `intro_short.wav` (220,578 bytes; 70,144 in the ROM). It was left in the repo and git history was not rewritten: it may still be needed for a real intro (still in the TODO list). Options: keep it, move it to Git LFS, or drop it from the repo and keep it on Drive or as a release asset.
+
+**0.5 stage (30/11/2026, V0.5.98)**
+* After closing the 0.4 audit (points 5 and 6), the version prefix moves to 0.5. The last number is still the total commit count, so this is V0.5.98 (the last of the previous stage was V0.4.97). `run.bat` and `build.sh` write `V0.5.xx`; if `version.h` is missing, the fallback is `V0.5.DEV`.
+* `Intro.wav` stays in the repo as the master. A TODO notes that at 1.0.xx we should review again whether to remove it.

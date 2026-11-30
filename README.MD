@@ -28,10 +28,11 @@ Desde la carpeta del proyecto:
 La ROM queda en `out/rom.bin` (384 KB; 393,216 bytes).
 
 Para jugar, ejecuta `run.bat` desde la raíz del proyecto (o `run.bat build` para compilar antes).
-`run.bat build` también escribe `src/version.h` con la versión `V0.4.xx`, donde xx es el
-total de commits de git (`git rev-list --count HEAD`); el prefijo 0.4 marca esta
-etapa del juego y el último número no se reinicia. Compila después de hacer commit para que la
-versión coincida con GitHub. Si falta `version.h`, el juego muestra `V0.4.DEV`.
+`run.bat build` también escribe `src/version.h` con la versión `V0.5.xx`, donde xx es el
+total de commits de git (`git rev-list --count HEAD`); el prefijo 0.5 marca esta
+etapa del juego y el último número no se reinicia (V0.4.97 fue la última de 0.4;
+esta etapa empieza en V0.5.98). Compila después de hacer commit para que la
+versión coincida con GitHub. Si falta `version.h`, el juego muestra `V0.5.DEV`.
 Abre la ROM en BlastEm 0.6.2, instalado en `C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe`.
 Teclas predeterminadas de BlastEm: flechas = D-pad, S = B (disparar), D = C (escudo), Enter = START.
 Nota: la línea `Error 127 (ignored)` durante el enlazado es una peculiaridad conocida de SGDK/LTO en Windows y
@@ -47,7 +48,7 @@ Requisitos (macOS, Apple Silicon):
 
 Desde la carpeta del proyecto:
 
-    ./build.sh build        # writes src/version.h (same V0.4.xx as run.bat) and compiles
+    ./build.sh build        # writes src/version.h (same V0.5.xx as run.bat) and compiles
     ./build.sh run          # opens out/rom.bin in BlastEm (or Genesis Plus)
     ./build.sh clean        # removes out/
     ./build.sh build run    # commands can be chained; no argument = run
@@ -60,7 +61,7 @@ no corre en Silicón Apple.
 Los headers públicos viven en inc/; la implementación, en src/. El makefile.gen de SGDK ya compila todos los src/*.c (excepto boot/rom_head.c) y agrega -Iinc -Isrc. Los datos de cada módulo son static dentro de su .c; solo se exportan los tipos compartidos y las funciones de acceso. src/main.c contiene la inicialización, el fondo de estrellas y el despacho del ciclo principal.
 
 * inc/config.h — constantes de juego compartidas (tamaño de la formación, bordes, límites de balas, vidas, ids de SFX). Los valores ajustables que cambian según la dificultad se quedan en la tabla de dificultad.
-* inc/game.h — GameEntity, GameState, killGameEntity / reviveGameEntity y GAME_VERSION (incluye src/version.h, ignorado por git, cuando existe; si no, V0.3.DEV).
+* inc/game.h — GameEntity, GameState, killGameEntity / reviveGameEntity y GAME_VERSION (incluye src/version.h, ignorado por git, cuando existe; si no, V0.5.DEV).
 * difficulty.c/.h — tabla DifficultyConfig, nombres, dificultad actual, difficulty_config() / difficulty_cycle().
 * bullets.c/.h — pools de balas del jugador y de los enemigos, disparo, movimiento y eliminación.
 * hud.c/.h — líneas de puntaje / naves / dificultad, barra del escudo (ESC + 8 tiles), texto centrado, limpieza de overlays.
@@ -390,8 +391,13 @@ HISTORIAL:
                  veces; el README cita 384 KB (antes decía 256 KB).
                  `Intro.wav` (8.5 MB) se queda en el repo, no entra
                  en la ROM. V0.4.97.
+*       30/11/26 - Se pasa a la etapa 0.5: la versión es V0.5.xx, xx sigue
+                 siendo el total de commits (esta es V0.5.98). Auditoría
+                 de 0.4 cerrada. Intro.wav se queda; en la 1.0.xx se
+                 revisa de nuevo si se elimina.
 
 PENDIENTES:
+*       En la versión de release 1.0.xx, revisar de nuevo si se elimina `res/music/Intro.wav` del repo (master de 8.5 MB; el build usa `intro_short.wav` y no reescribir el historial de git).
 *       Componer una intro real (pista XGM o un jingle corto bien hecho); la actual es un placeholder recortado
 *       Empezar una lista de hacia dónde llevar el "juego" base para hacer algo mejor; aquí van algunas ideas:
         - [Hecho 12/11/26] Agregar más enemigos, controlar una segunda fila.
@@ -819,3 +825,7 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 * `title_clear` borraba el plano A dos veces (`VDP_clearTileMapRect` y luego 28 líneas de `VDP_clearText`). Se dejó un solo borrado del plano A (donde viven el logo y el menú).
 * El README decía que la ROM medía 256 KB; el `out/rom.bin` actual pesa 384 KB (393,216 bytes).
 * `res/music/Intro.wav` (8,857,980 bytes, unos 8.5 MB) es el master de 30 s. El build usa `intro_short.wav` (220,578 bytes; 70,144 en la ROM). No se quitó del repo ni se reescribió el historial: puede hacer falta para componer la intro real (sigue en PENDIENTES). Opciones: dejarlo, pasarlo a Git LFS, o sacarlo del repo y guardarlo en Drive o en un asset de release.
+
+**Etapa 0.5 (30/11/2026, V0.5.98)**
+* Tras cerrar la auditoría de 0.4 (puntos 5 y 6), el prefijo de versión pasa a 0.5. El último número sigue siendo el total de commits, así que esta es V0.5.98 (la última de la etapa anterior fue V0.4.97). `run.bat` y `build.sh` escriben `V0.5.xx`; si falta `version.h`, el respaldo es `V0.5.DEV`.
+* `Intro.wav` se queda en el repo como master. Hay una nota en PENDIENTES para, en la 1.0.xx, revisar de nuevo si se elimina.
