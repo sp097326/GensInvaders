@@ -3,6 +3,28 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-11-30 - Auditoría punto 6: limpieza (AMH + Bimo) - V0.4.97
+
+### Corregido
+- `title_clear` borraba el plano A dos veces: `VDP_clearTileMapRect`
+  (40x28) y luego un `VDP_clearText` por cada una de las 28 filas, sobre
+  las mismas celdas. Se deja un solo `VDP_clearTileMapRect`, que basta
+  para el logo y el menú, más `hud_invalidate`. Sin cambio visual
+  esperado al ir al título o al salir de él.
+- README.MD y README.en.md decían que `out/rom.bin` medía 256 KB (una
+  cifra vieja, de cuando sizebnd redujo la ROM de 512 KB a 256 KB).
+  El archivo actual pesa 384 KB (393,216 bytes); las notas históricas
+  de la V0.3.61 no se tocaron.
+
+### Notas
+- `res/music/Intro.wav` (8,857,980 bytes, ~8.5 MB) es el master de 30 s
+  y no entra en el build: `resources.res` usa `intro_short.wav`
+  (220,578 bytes; el PCM en la ROM son 70,144 bytes). No se quitó del
+  repo ni se reescribió el historial, porque puede servir para la intro
+  real que sigue pendiente. Opciones para Alberto: dejarlo, pasarlo a
+  Git LFS, o sacarlo del seguimiento y guardarlo en Drive o en un asset
+  de release.
+
 ## 2026-11-30 - Pausa no se encima en el cartel de oleada (AMH + Bimo) - V0.4.96
 
 ### Corregido

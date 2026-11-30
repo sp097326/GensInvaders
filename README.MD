@@ -25,7 +25,7 @@ Desde la carpeta del proyecto:
 
     %GDK%\bin\make -f %GDK%\makefile.gen
 
-La ROM queda en `out/rom.bin` (256 KB).
+La ROM queda en `out/rom.bin` (384 KB; 393,216 bytes).
 
 Para jugar, ejecuta `run.bat` desde la raíz del proyecto (o `run.bat build` para compilar antes).
 `run.bat build` también escribe `src/version.h` con la versión `V0.4.xx`, donde xx es el
@@ -386,6 +386,10 @@ HISTORIAL:
 *       30/11/26 - La pausa ya no se encima en el cartel de oleada
                  (ni en JEFE). Las estrellas siguen en movimiento
                  durante la pausa. V0.4.96.
+*       30/11/26 - Auditoría punto 6: `title_clear` ya no borra dos
+                 veces; el README cita 384 KB (antes decía 256 KB).
+                 `Intro.wav` (8.5 MB) se queda en el repo, no entra
+                 en la ROM. V0.4.97.
 
 PENDIENTES:
 *       Componer una intro real (pista XGM o un jingle corto bien hecho); la actual es un placeholder recortado
@@ -810,3 +814,8 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 
 **Pausa y cartel de oleada (30/11/2026, V0.4.96)**
 * Si pausabas al terminar una oleada, "PAUSED" se dibujaba encima de "OLEADA N" y se leía por ejemplo "OPAUSED3"; en un jefe también quedaba "JEFE". Ahora se borra todo el overlay (filas 10-22) antes de pintar la pausa, y al reanudar el cartel vuelve si el warp sigue. Las estrellas siguen moviéndose en pausa (solo scroll, sin coste extra de memoria), como pidió Alberto para no quemar un CRT.
+
+**Auditoría punto 6: limpieza (30/11/2026, V0.4.97)**
+* `title_clear` borraba el plano A dos veces (`VDP_clearTileMapRect` y luego 28 líneas de `VDP_clearText`). Se dejó un solo borrado del plano A (donde viven el logo y el menú).
+* El README decía que la ROM medía 256 KB; el `out/rom.bin` actual pesa 384 KB (393,216 bytes).
+* `res/music/Intro.wav` (8,857,980 bytes, unos 8.5 MB) es el master de 30 s. El build usa `intro_short.wav` (220,578 bytes; 70,144 en la ROM). No se quitó del repo ni se reescribió el historial: puede hacer falta para componer la intro real (sigue en PENDIENTES). Opciones: dejarlo, pasarlo a Git LFS, o sacarlo del repo y guardarlo en Drive o en un asset de release.

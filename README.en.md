@@ -25,7 +25,7 @@ From the project folder:
 
     %GDK%\bin\make -f %GDK%\makefile.gen
 
-The ROM ends up in `out/rom.bin` (256 KB).
+The ROM ends up in `out/rom.bin` (384 KB; 393,216 bytes).
 
 To play it, run `run.bat` from the project root (or `run.bat build` to compile first).
 `run.bat build` also writes `src/version.h` with the version `V0.4.xx`, where xx is the
@@ -378,6 +378,10 @@ HISTORY:
                  V0.4.95.
 *       30/11/26 - Pause no longer overlaps the wave banner (or JEFE).
                  The starfield still scrolls while paused. V0.4.96.
+*       30/11/26 - Audit point 6: `title_clear` no longer clears twice;
+                 the README now says 384 KB (it used to say 256 KB).
+                 `Intro.wav` (8.5 MB) stays in the repo and is not in
+                 the ROM. V0.4.97.
 
 TODO:
 *       Compose a real intro (XGM track or a proper short jingle); the current one is a trimmed placeholder
@@ -802,3 +806,8 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 
 **Pause and wave banner (30/11/2026, V0.4.96)**
 * Pausing just as a wave ended drew "PAUSED" on top of "OLEADA N", leaving leftovers such as "OPAUSED3"; a boss intro also left "JEFE". The overlay (rows 10-22) is now cleared before the pause menu is drawn, and on resume the banner returns if the warp is still running. The starfield still scrolls while paused (vertical scroll only, no extra memory), as Alberto asked, to help avoid CRT burn-in.
+
+**Audit point 6: cleanup (30/11/2026, V0.4.97)**
+* `title_clear` wiped plane A twice (`VDP_clearTileMapRect`, then 28 rows of `VDP_clearText`). A single plane-A clear is enough (the logo and the menu both live there).
+* The README claimed the ROM was 256 KB; current `out/rom.bin` is 384 KB (393,216 bytes).
+* `res/music/Intro.wav` (8,857,980 bytes, about 8.5 MB) is the 30 s master. The build uses `intro_short.wav` (220,578 bytes; 70,144 in the ROM). It was left in the repo and git history was not rewritten: it may still be needed for a real intro (still in the TODO list). Options: keep it, move it to Git LFS, or drop it from the repo and keep it on Drive or as a release asset.

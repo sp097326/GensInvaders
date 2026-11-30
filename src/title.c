@@ -138,11 +138,10 @@ static void drawTitleLogo() {
 }
 
 void title_clear() {
-    u16 row;
+    /* One wipe of plane A is enough: the logo and the menu both live
+     * there, and VDP_clearText would only write spaces over the same
+     * 40x28 cells (V0.4.97). */
     VDP_clearTileMapRect(BG_A, 0, 0, 40, 28);
-    for (row = 0; row < 28; row++) {
-        VDP_clearText(0, row, 40);
-    }
     hud_invalidate();
 }
 
