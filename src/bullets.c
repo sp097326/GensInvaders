@@ -14,6 +14,10 @@ static GameEntity chargedBullet;
 static GameEntity bones[MAX_BOSS_BONES];
 static GameEntity stars[MAX_BOSS_STARS];
 static GameEntity shrimps[MAX_BOSS_SHRIMP];
+/* Hidden owner of the 8-tile block with both shrimp frames (spin). */
+static Sprite* shrimpTiles = NULL;
+static u8 shrimpSpin[MAX_BOSS_SHRIMP];   /* 0..3 */
+static u8 shrimpSpinTick[MAX_BOSS_SHRIMP];
 
 /* Bone colours into the free PAL1 slots 7-9 (see config.h). Called at init
  * and again on every spawn, so nothing that reloads PAL1 can leave the
@@ -141,11 +145,33 @@ void bullets_init(void) {
         shrimps[i].velx = 0;
         shrimps[i].vely = 1;
         shrimps[i].health = 0;
-        shrimps[i].sprite = addGameSprite(&bossshrimp, 0, -BOSS_SHRIMP_H, TILE_ATTR(PAL1, 0, FALSE, FALSE));
+        /* No VRAM of its own and no tile upload: it shows the shared block. */
+        shrimps[i].sprite = SPR_addSpriteEx(&bossshrimp, 0, -BOSS_SHRIMP_H,
+                                            TILE_ATTR(PAL1, 0, FALSE, FALSE), 0);
         if (shrimps[i].sprite != NULL) SPR_setVisibility(shrimps[i].sprite, HIDDEN);
         sprintf(shrimps[i].name, "Sh%d", i);
     }
     loadShrimpPal(DMA);
+    /* Spin tile block: 32x16 = 4x2 tiles = 8 VRAM tiles, kept off-screen
+     * but VISIBLE so its tiles are (re)uploaded after a defrag. AUTO VRAM,
+     * AUTO tile upload. */
+    shrimpTiles = addGameSprite(&shrimptiles, 0, -64, TILE_ATTR(PAL1, 0, FALSE, FALSE));
+}
+
+/* Point one shrimp at spin step `step` of the shared block. RAM only:
+ * the SAT is rebuilt by SPR_update, no VDP access here. */
+static void applyShrimpSpin(u16 i) {
+    Sprite* spr = shrimps[i].sprite;
+    u16 step = shrimpSpin[i] & 3;
+    u16 base, flip;
+
+    if (spr == NULL || shrimpTiles == NULL) return;
+    base = shrimpTiles->attribut & TILE_INDEX_MASK;
+    if (step & 1) base += BOSS_SHRIMP_FRAME_TILES;
+    flip = (step >= 2) ? TRUE : FALSE;
+    spr->attribut = (spr->attribut & TILE_ATTR_MASK & ~(TILE_ATTR_HFLIP_MASK | TILE_ATTR_VFLIP_MASK))
+                  | (flip ? (TILE_ATTR_HFLIP_MASK | TILE_ATTR_VFLIP_MASK) : 0)
+                  | base;
 }
 
 void bullets_reset(void) {
@@ -275,10 +301,20 @@ void bullets_update(void) {
                 if (bllt->y > BOTTOM_EDGE || bllt->x < LEFT_EDGE - BOSS_SHRIMP_W || bllt->x > RIGHT_EDGE) {
                     killGameEntity(bllt);
                 } else {
+                    if (++shrimpSpinTick[i] >= BOSS_SHRIMP_SPIN_FRAMES) {
+                        shrimpSpinTick[i] = 0;
+                        shrimpSpin[i] = (shrimpSpin[i] + 1) & 3;
+                    }
                     SPR_setPosition(bllt->sprite, bllt->x, bllt->y);
                 }
             }
         }
+    }
+    /* Re-point every shrimp at the shared block each frame: a VRAM defrag
+     * (boss sprite allocation) may have moved it. Dead shrimps are
+     * hidden, so setting their attribut is harmless. */
+    if (shrimpTiles != NULL) {
+        for (i = 0; i < MAX_BOSS_SHRIMP; i++) applyShrimpSpin(i);
     }
     if (chargedBullet.health > 0) {
         if (chargedBullet.sprite == NULL) {
@@ -480,8 +516,8 @@ void bullets_despawnStar(GameEntity* st) {
     killGameEntity(st);
 }
 
-/* Turtle fan: one shrimp. It dives head first (V flip, the art faces up)
- * and mirrors (H flip) when it drifts right, so the head leads the way.
+/* Turtle fan: one shrimp. Starts at spin step 0 (the PNG orientation) and
+ * spins clockwise one step every BOSS_SHRIMP_SPIN_FRAMES frames.
  * Returns 1 if a free slot was found and the sprite is live. */
 u16 bullets_shootShrimp(s16 x, s16 y, s16 vx, s16 vy) {
     u16 i;
@@ -495,8 +531,9 @@ u16 bullets_shootShrimp(s16 x, s16 y, s16 vx, s16 vy) {
             sh->velx = vx;
             sh->vely = vy;
             loadShrimpPal(DMA);
-            SPR_setHFlip(sh->sprite, vx > 0 ? TRUE : FALSE);
-            SPR_setVFlip(sh->sprite, TRUE);
+            shrimpSpin[i] = 0;
+            shrimpSpinTick[i] = 0;
+            applyShrimpSpin(i);
             if (!armShot(sh)) return 0;
             return 1;
         }

@@ -3,6 +3,44 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-12-08 - Giro de 4 pasos de los camarones (AMH + Bimo) - V0.5.100
+
+### Agregado
+- Los camarones del abanico de la tortuga giran en sentido horario en 4
+  pasos: 0°, 90°, 180° y 270°, un paso cada `BOSS_SHRIMP_SPIN_FRAMES` = 4
+  frames (~15 vueltas por segundo a 60 Hz). Cada camarón empieza en el paso
+  0 al salir.
+- Cuadro nuevo: el camarón girado 90° en sentido horario, rotación exacta de
+  pixeles sin pérdida. Está a la derecha del original en
+  `res/tiles/imgshrimp_spin.png` (32x16, mismos índices de paleta 12-15),
+  declarado como `shrimptiles` en `res/resources.res` con una sola celda de
+  4x2 tiles y `opt NONE`, para que los 8 tiles queden en orden por columnas:
+  cuadro 0° = tiles 0-3, cuadro 90° = tiles 4-7 (verificado en el .rs).
+  180° y 270° salen de voltear en H+V los cuadros 0° y 90°.
+- Los dos cuadros están siempre en VRAM en un solo bloque de 8 tiles que
+  pertenece a un sprite oculto (`shrimptiles`, fuera de pantalla en y = -64,
+  pero VISIBLE para que SGDK lo vuelva a subir después de un defrag; AUTO
+  VRAM). Los 4 sprites de camarón se crean con `SPR_addSpriteEx(..., 0)`:
+  sin VRAM propia ni subida de tiles. Cada frame se les pone en `attribut`
+  el tile 0 o 4 del bloque y los bits de volteo, leyendo la base del bloque
+  en ese momento, así que un defrag que mueva el bloque no los descoloca.
+  Cambiar de paso no sube tiles por DMA.
+
+### Cambiado
+- Se quita la orientación fija anterior (volteo vertical para caer con la
+  cabeza por delante y volteo horizontal según la dirección).
+
+### Sin cambios
+- Zona de golpe 10x10, velocidad, dispersión, frecuencia y lógica del
+  abanico. La estrella de la tortuga y el abanico de La Cookie.
+
+### Notas
+- VRAM de sprites: antes 4 camarones x 4 tiles = 16; ahora un bloque de 8
+  tiles compartido: 263 -> 255 de 420 (165 libres).
+- DMA: sin subidas por cambio de cuadro. El bloque de 8 tiles (256 bytes)
+  se sube al crearlo y después de un defrag, fuera del peor caso de disparo.
+  Cuesta 1 sprite de hardware más (oculto, fuera de pantalla).
+
 ## 2026-12-08 - Abanico de la tortuga con camarones (AMH + Bimo) - V0.5.99
 
 ### Agregado

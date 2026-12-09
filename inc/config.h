@@ -205,6 +205,17 @@
  * imgshrimp.png is indexed 12-15 (eye, dark orange, sand, orange). */
 #define BOSS_SHRIMP_PAL_FIRST 12
 #define BOSS_SHRIMP_PAL_COUNT  4
+/* Spin (8/12/2026): 4 steps, one every BOSS_SHRIMP_SPIN_FRAMES game frames.
+ * Step 0 = 0 deg (frame 0), 1 = 90 deg clockwise (frame 1), 2 = 180 deg
+ * (frame 0 + H+V flip), 3 = 270 deg (frame 1 + H+V flip). Both 16x16 frames
+ * sit side by side in res/tiles/imgshrimp_spin.png (32x16, one 4x2-tile
+ * cell, opt NONE so the 8 tiles stay in column order: left frame = tiles
+ * 0-3, right frame = tiles 4-7). One hidden sprite (shrimptiles) owns that
+ * 8-tile VRAM block with AUTO allocation, so defrag re-homes it; the 4
+ * shrimp sprites use no VRAM of their own and point at tile 0 or 4 of the
+ * block (re-read every frame). No tile upload when the frame changes. */
+#define BOSS_SHRIMP_SPIN_FRAMES 4
+#define BOSS_SHRIMP_FRAME_TILES 4
 
 #define POWER_ON 1
 #define POWER_OFF 0

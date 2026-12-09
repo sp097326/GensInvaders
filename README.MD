@@ -400,6 +400,9 @@ HISTORIAL:
                  golpe de 10x10) en lugar de balas de 8x8. Velocidad y
                  lógica iguales; La Cookie y la estrella no cambian.
                  V0.5.99.
+*       08/12/26 - Los camarones giran en 4 pasos (0°, 90°, 180°, 270°)
+                 cada 4 frames. Un bloque compartido de 8 tiles con los
+                 dos cuadros: 263 -> 255 tiles de sprites. V0.5.100.
 
 PENDIENTES:
 *       En la versión de release 1.0.xx, revisar de nuevo si se elimina `res/music/Intro.wav` del repo (master de 8.5 MB; el build usa `intro_short.wav` y no reescribir el historial de git).
@@ -842,3 +845,9 @@ Todo lo siguiente se hizo el 19 de noviembre de 2026 (V0.3.67). Los detalles est
 * Zona de golpe de 10x10 centrada en el arte de 16x16 (`BOSS_SHRIMP_HIT_*`). El escudo los sigue deteniendo, como a las balas de 8x8 de antes. Se centran en la boca del abanico (4 px a cada lado del punto anterior).
 * El dibujo mira hacia arriba, así que se voltea en vertical (cae con la cabeza por delante) y en horizontal cuando va hacia la derecha. Velocidad (65 %), dispersión, frecuencia y alternancia al 50 % de vida, igual que antes.
 * Para probarla: código del título (ARRIBA, ARRIBA, ABAJO, ABAJO, IZQUIERDA, DERECHA, B, A) y OLEADA INICIAL 10 o 30.
+
+**Giro de 4 pasos de los camarones (08/12/2026, V0.5.100)**
+* Alberto probó la V0.5.99 y los camarones se ven muy bien; pidió que giren. La Mega Drive no rota sprites, así que el giro se hace con cuadros: 0°, 90°, 180° y 270°, un paso cada 4 frames (`BOSS_SHRIMP_SPIN_FRAMES`). Solo hay un cuadro nuevo, el de 90° (rotación exacta); 180° y 270° son los mismos cuadros volteados en H+V.
+* `res/tiles/imgshrimp_spin.png` (32x16): original a la izquierda, girado 90° en sentido horario a la derecha, mismos índices 12-15. `shrimptiles` en `res/resources.res`, celda única de 4x2 tiles, `opt NONE`: tiles 0-3 = 0°, tiles 4-7 = 90°.
+* Un sprite oculto fuera de pantalla es dueño del bloque de 8 tiles (AUTO VRAM, así que el defrag lo reubica). Los 4 camarones no reservan VRAM ni suben tiles: cada frame apuntan al tile 0 o 4 del bloque y ajustan los volteos. Resultado: 263 -> 255 de 420 tiles de sprites, sin DMA por cambio de cuadro y 1 sprite de hardware más (oculto).
+* Se quita la orientación fija de la V0.5.99. Zona de golpe 10x10, velocidad y lógica sin cambios; la estrella y el abanico de La Cookie tampoco cambian.

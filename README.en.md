@@ -391,6 +391,9 @@ HISTORY:
                  by Alberto, PAL1 12-15, 10x10 hitbox) instead of 8x8
                  bullets. Same speed and logic; La Cookie and the star
                  do not change. V0.5.99.
+*       08/12/26 - The shrimps spin in 4 steps (0°, 90°, 180°, 270°)
+                 every 4 frames. One shared 8-tile block holds both
+                 frames: 263 -> 255 sprite tiles. V0.5.100.
 
 TODO:
 *       At the 1.0.xx release, review again whether to remove `res/music/Intro.wav` from the repo (8.5 MB master; the build uses `intro_short.wav`; do not rewrite git history).
@@ -833,3 +836,9 @@ Everything below was done on Nov 19, 2026 (V0.3.67). Details are in `CHANGELOG.m
 * 10x10 hitbox centred on the 16x16 art (`BOSS_SHRIMP_HIT_*`). The shield still stops them, like the 8x8 bullets before. They are centred on the old fan muzzle (4 px each way).
 * The art faces up, so it is flipped vertically (it falls head first) and horizontally when moving right. Speed (65 %), spread, frequency and the 50 % HP alternation are unchanged.
 * To test it: title code (UP, UP, DOWN, DOWN, LEFT, RIGHT, B, A) and START WAVE 10 or 30.
+
+**4-step shrimp spin (08/12/2026, V0.5.100)**
+* Alberto tested V0.5.99, liked the shrimps and asked for them to spin. The Mega Drive cannot rotate sprites, so the spin uses frames: 0°, 90°, 180° and 270°, one step every 4 frames (`BOSS_SHRIMP_SPIN_FRAMES`). Only one new frame is needed, the 90° one (exact rotation); 180° and 270° are the same frames flipped H+V.
+* `res/tiles/imgshrimp_spin.png` (32x16): original on the left, rotated 90° clockwise on the right, same indices 12-15. `shrimptiles` in `res/resources.res`, single 4x2-tile cell, `opt NONE`: tiles 0-3 = 0°, tiles 4-7 = 90°.
+* A hidden off-screen sprite owns the 8-tile block (AUTO VRAM, so defrag re-homes it). The 4 shrimps reserve no VRAM and upload no tiles: every frame they point at tile 0 or 4 of the block and set the flips. Result: 263 -> 255 of 420 sprite tiles, no DMA on frame changes, and 1 extra hardware sprite (hidden).
+* The fixed orientation from V0.5.99 is removed. 10x10 hitbox, speed and logic unchanged; the star and La Cookie's fan do not change either.
