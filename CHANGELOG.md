@@ -3,6 +3,43 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-12-08 - Abanico de la tortuga con camarones (AMH + Bimo) - V0.5.99
+
+### Agregado
+- Sprite nuevo de Alberto: un camarón de 16x16 (`res/tiles/imgshrimp.png`,
+  declarado como `bossshrimp` en `res/resources.res`). PNG indexado: 0
+  transparente y 12-15 para sus 4 colores (ojo, naranja oscuro, arena,
+  naranja). Las 3 balas diagonales del abanico de la tortuga ahora son
+  camarones; antes eran la bala de 8x8 compartida.
+- `bullets.c`: pool propio de 4 camarones (`MAX_BOSS_SHRIMP`, el mismo tope
+  que el pool de balas enemigas que reemplazan) con `bullets_shootShrimp`,
+  `bullets_shrimpAt`, `bullets_shrimpHitbox` y `bullets_despawnShrimp`. Cada
+  `addGameSprite` se revisa contra NULL como el resto. Se limpian junto con
+  el hueso y la estrella (`bullets_reset`, `bullets_hideAll`,
+  `bullets_clearEnemy`).
+- Colores en PAL1 slots 12-15, justo después de la estrella (10-11), el
+  hueso (7-9) y el fondo (0-6): nada existente cambia de color.
+  `loadShrimpPal` los recarga en cada disparo, igual que el hueso y la estrella.
+- `collision.c`: zona de golpe de 10x10 centrada (desplazamiento 3,3) y el
+  escudo sigue deteniéndolos, como a las balas de 8x8 de antes.
+- El camarón mira hacia arriba en el PNG, así que se voltea en vertical
+  (cae con la cabeza por delante) y en horizontal cuando se desliza a la
+  derecha (`SPR_setHFlip`/`SPR_setVFlip`).
+
+### Sin cambios
+- Velocidad (`BOSS2_FAN_SPEED_PCT` 65), dispersión (`BOSS_FAN_SPREAD`),
+  frecuencia (1 de cada 4 por encima del 50 % de vida, alterna al 50 % o
+  menos) y la boca del abanico (se centra el sprite de 16x16 donde estaba
+  la bala de 8x8, 4 px a cada lado).
+- La estrella de la tortuga (PAL1 10-11) y el abanico de La Cookie (bala de 8x8).
+
+### Notas
+- VRAM de sprites: 4 camarones x 4 tiles = 16 tiles, así que pasan de 247
+  a 263 de 420 (157 libres). El bloque del jefe, el AUTO VRAM y
+  `game_defragVRAM` no cambian. Sin escrituras al VDP en el VBlank.
+- Para probar: código del título (ARRIBA, ARRIBA, ABAJO, ABAJO, IZQUIERDA,
+  DERECHA, B, A) y OLEADA INICIAL 10 o 30.
+
 ## 2026-11-30 - Etapa 0.5 (AMH + Bimo) - V0.5.98
 
 ### Cambiado

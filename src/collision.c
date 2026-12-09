@@ -206,6 +206,29 @@ u16 collision_update(int* score) {
             }
         }
 
+        /* Turtle fan shrimps (waves 10, 30...): like the 8x8 bullets they
+         * replace, the shield stops them; only the 10x10 centre of the 16x16
+         * art counts against the ship. */
+        for (i = 0; i < MAX_BOSS_SHRIMP; i++)
+        {
+            GameEntity hit;
+
+            b = bullets_shrimpAt(i);
+            if (!isLive(b) || p->health == 0) continue;
+            bullets_shrimpHitbox(b, &hit);
+            if (powerups_shieldActive() && collideEntities(&hit, &shieldBox)) {
+                bullets_despawnShrimp(b);
+                continue;
+            }
+            if (player_isInvulnerable() == 0 && collideEntities(&hit, p)) {
+                bullets_despawnShrimp(b);
+                if (player_hit(*score)) {
+                    return COLLISION_GAME_OVER;
+                }
+                return COLLISION_NONE;
+            }
+        }
+
         /* Turtle stars (waves 10, 30...): same rule as the bone, the shield does
          * not stop them; only the 10x10 centre of the 16x16 star counts. */
         for (i = 0; i < MAX_BOSS_STARS; i++)

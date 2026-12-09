@@ -13,6 +13,7 @@ static u16 maxPlayerBullets = MAX_PLAYER_BULLETS;
 static GameEntity chargedBullet;
 static GameEntity bones[MAX_BOSS_BONES];
 static GameEntity stars[MAX_BOSS_STARS];
+static GameEntity shrimps[MAX_BOSS_SHRIMP];
 
 /* Bone colours into the free PAL1 slots 7-9 (see config.h). Called at init
  * and again on every spawn, so nothing that reloads PAL1 can leave the
@@ -30,6 +31,13 @@ static void loadStarPal(TransferMethod tm) {
                   BOSS_STAR_PAL_COUNT, tm);
 }
 
+/* Turtle fan shrimp colours into PAL1 slots 12-15. */
+static void loadShrimpPal(TransferMethod tm) {
+    PAL_setColors(16 + BOSS_SHRIMP_PAL_FIRST,
+                  bossshrimp.palette->data + BOSS_SHRIMP_PAL_FIRST,
+                  BOSS_SHRIMP_PAL_COUNT, tm);
+}
+
 /* Activate a pooled shot only when it has a sprite. Returns 0 if the
  * slot cannot be shown, so the caller must not bump on-screen counts. */
 static u16 armShot(GameEntity* e) {
@@ -40,7 +48,7 @@ static u16 armShot(GameEntity* e) {
     return 1;
 }
 
-/* Bones and stars (both boss attacks) are always cleared together. */
+/* Bones, stars and shrimps (all boss attacks) are always cleared together. */
 static void killBones(void) {
     u16 i;
     for (i = 0; i < MAX_BOSS_BONES; i++) {
@@ -48,6 +56,9 @@ static void killBones(void) {
     }
     for (i = 0; i < MAX_BOSS_STARS; i++) {
         killGameEntity(&stars[i]);
+    }
+    for (i = 0; i < MAX_BOSS_SHRIMP; i++) {
+        killGameEntity(&shrimps[i]);
     }
 }
 
@@ -120,6 +131,21 @@ void bullets_init(void) {
         sprintf(stars[i].name, "St%d", i);
     }
     loadStarPal(DMA);
+    /* Turtle fan shrimps: 16x16 = 2x2 tiles, 1 hardware sprite and 4 VRAM
+     * tiles each. PAL1 like the star, so the boss hit tint never reaches them. */
+    for (i = 0; i < MAX_BOSS_SHRIMP; i++) {
+        shrimps[i].x = 0;
+        shrimps[i].y = -BOSS_SHRIMP_H;
+        shrimps[i].w = BOSS_SHRIMP_W;
+        shrimps[i].h = BOSS_SHRIMP_H;
+        shrimps[i].velx = 0;
+        shrimps[i].vely = 1;
+        shrimps[i].health = 0;
+        shrimps[i].sprite = addGameSprite(&bossshrimp, 0, -BOSS_SHRIMP_H, TILE_ATTR(PAL1, 0, FALSE, FALSE));
+        if (shrimps[i].sprite != NULL) SPR_setVisibility(shrimps[i].sprite, HIDDEN);
+        sprintf(shrimps[i].name, "Sh%d", i);
+    }
+    loadShrimpPal(DMA);
 }
 
 void bullets_reset(void) {
@@ -230,6 +256,23 @@ void bullets_update(void) {
             } else {
                 bllt->y += bllt->vely;
                 if (bllt->y > BOTTOM_EDGE) {
+                    killGameEntity(bllt);
+                } else {
+                    SPR_setPosition(bllt->sprite, bllt->x, bllt->y);
+                }
+            }
+        }
+    }
+    for (i = 0; i < MAX_BOSS_SHRIMP; i++)
+    {
+        bllt = &shrimps[i];
+        if (bllt->health > 0) {
+            if (bllt->sprite == NULL) {
+                bllt->health = 0;
+            } else {
+                bllt->x += bllt->velx;
+                bllt->y += bllt->vely;
+                if (bllt->y > BOTTOM_EDGE || bllt->x < LEFT_EDGE - BOSS_SHRIMP_W || bllt->x > RIGHT_EDGE) {
                     killGameEntity(bllt);
                 } else {
                     SPR_setPosition(bllt->sprite, bllt->x, bllt->y);
@@ -435,6 +478,45 @@ void bullets_starHitbox(GameEntity* star, GameEntity* out) {
 
 void bullets_despawnStar(GameEntity* st) {
     killGameEntity(st);
+}
+
+/* Turtle fan: one shrimp. It dives head first (V flip, the art faces up)
+ * and mirrors (H flip) when it drifts right, so the head leads the way.
+ * Returns 1 if a free slot was found and the sprite is live. */
+u16 bullets_shootShrimp(s16 x, s16 y, s16 vx, s16 vy) {
+    u16 i;
+
+    for (i = 0; i < MAX_BOSS_SHRIMP; i++) {
+        GameEntity* sh = &shrimps[i];
+        if (sh->health == 0) {
+            if (sh->sprite == NULL) return 0;
+            sh->x = x;
+            sh->y = y;
+            sh->velx = vx;
+            sh->vely = vy;
+            loadShrimpPal(DMA);
+            SPR_setHFlip(sh->sprite, vx > 0 ? TRUE : FALSE);
+            SPR_setVFlip(sh->sprite, TRUE);
+            if (!armShot(sh)) return 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+GameEntity* bullets_shrimpAt(u16 i) {
+    return &shrimps[i];
+}
+
+void bullets_shrimpHitbox(GameEntity* shrimp, GameEntity* out) {
+    out->x = shrimp->x + BOSS_SHRIMP_HIT_OX;
+    out->y = shrimp->y + BOSS_SHRIMP_HIT_OY;
+    out->w = BOSS_SHRIMP_HIT_W;
+    out->h = BOSS_SHRIMP_HIT_H;
+}
+
+void bullets_despawnShrimp(GameEntity* sh) {
+    killGameEntity(sh);
 }
 
 void bullets_tickShot(void) {

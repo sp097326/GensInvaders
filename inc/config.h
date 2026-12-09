@@ -189,6 +189,23 @@
 #define BOSS_STAR_PAL_FIRST  10
 #define BOSS_STAR_PAL_COUNT   2
 
+/* Turtle fan shot (8/12/2026): the 3 diagonal bullets are 16x16 shrimps
+ * instead of the shared 8x8 bullet (La Cookie's fan keeps the 8x8). Same
+ * speed and aim as before (BOSS2_FAN_SPEED_PCT, BOSS_FAN_SPREAD). Own pool
+ * of MAX_BOSS_SHRIMP (4, same cap as the enemy pool they replace); the
+ * shield still stops them. Hitbox 10x10 centred. 4 VRAM tiles each. */
+#define BOSS_SHRIMP_W        16
+#define BOSS_SHRIMP_H        16
+#define BOSS_SHRIMP_HIT_OX    3
+#define BOSS_SHRIMP_HIT_OY    3
+#define BOSS_SHRIMP_HIT_W    10
+#define BOSS_SHRIMP_HIT_H    10
+#define MAX_BOSS_SHRIMP       4
+/* Shrimp colours in PAL1 slots 12-15 (right after the star's 10-11).
+ * imgshrimp.png is indexed 12-15 (eye, dark orange, sand, orange). */
+#define BOSS_SHRIMP_PAL_FIRST 12
+#define BOSS_SHRIMP_PAL_COUNT  4
+
 #define POWER_ON 1
 #define POWER_OFF 0
 

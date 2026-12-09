@@ -31,5 +31,6 @@ extern const SpriteDefinition mothership;
 extern const SpriteDefinition bossbone;
 extern const SpriteDefinition boss2turtle;
 extern const SpriteDefinition bossstar;
+extern const SpriteDefinition bossshrimp;
 
 #endif // _RES_RESOURCES_H_

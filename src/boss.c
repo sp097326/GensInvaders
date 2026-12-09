@@ -451,6 +451,16 @@ static void fireFan(void) {
     if (vy < 1) vy = 1;  /* turtle fan: BOSS2_FAN_SPEED_PCT, Cookie 100% */
     if (dx > BOSS_FAN_AIM_ZONE) aim = 1;
     else if (dx < -BOSS_FAN_AIM_ZONE) aim = -1;
+    if (kind->shot == BOSS_SHOT_STAR) {
+        /* Turtle: 16x16 shrimps. Centre the 16x16 on the muzzle the 8x8
+         * bullets used (+4 px each way keeps the same centre). */
+        s16 sx = mx - 4;
+        s16 sy = my - 4;
+        bullets_shootShrimp(sx, sy, aim, vy);
+        bullets_shootShrimp(sx, sy, aim - BOSS_FAN_SPREAD, vy);
+        bullets_shootShrimp(sx, sy, aim + BOSS_FAN_SPREAD, vy);
+        return;
+    }
     bullets_shootEnemyXYV(mx, my, aim, vy);
     bullets_shootEnemyXYV(mx, my, aim - BOSS_FAN_SPREAD, vy);
     bullets_shootEnemyXYV(mx, my, aim + BOSS_FAN_SPREAD, vy);

@@ -14,6 +14,7 @@ SPRITE mothership "tiles/imgboss.png" 8 7 FAST 0
 SPRITE bossbone "tiles/imgbone.png" 6 2 FAST 0
 SPRITE boss2turtle "tiles/imgboss2.png" 8 8 FAST 0
 SPRITE bossstar "tiles/imgstar.png" 2 2 FAST 0
+SPRITE bossshrimp "tiles/imgshrimp.png" 2 2 FAST 0
 WAV laser "sounds/laser.wav" XGM
 WAV xplosion "sounds/explosion.wav" XGM
 WAV intro "music/intro_short.wav" XGM

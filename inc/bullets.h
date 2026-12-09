@@ -37,6 +37,13 @@ GameEntity* bullets_starAt(u16 i);
 /* The star's reduced 10x10 hitbox, for collision. */
 void bullets_starHitbox(GameEntity* star, GameEntity* out);
 void bullets_despawnStar(GameEntity* s);
+/* Turtle fan shrimp (16x16, diagonal, MAX_BOSS_SHRIMP at once). Returns 1
+ * if fired. The shield stops it; cleared with the enemy bullets. */
+u16  bullets_shootShrimp(s16 x, s16 y, s16 vx, s16 vy);
+GameEntity* bullets_shrimpAt(u16 i);
+/* The shrimp's reduced 10x10 hitbox, for collision. */
+void bullets_shrimpHitbox(GameEntity* shrimp, GameEntity* out);
+void bullets_despawnShrimp(GameEntity* s);
 
 void bullets_tickShot(void);
 void bullets_clearShotTicker(void);
