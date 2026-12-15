@@ -34,6 +34,7 @@ etapa del juego y el último número no se reinicia (V0.4.97 fue la última de 0
 esta etapa empieza en V0.5.98). Compila después de hacer commit para que la
 versión coincida con GitHub. Si falta `version.h`, el juego muestra `V0.5.DEV`.
 Abre la ROM en BlastEm 0.6.2, instalado en `C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe`.
+Si en esa máquina BlastEm está en otra ruta, define la variable de entorno `BLASTEM` con la ruta completa de `blastem.exe` y `run.bat` la usa en lugar de la predeterminada.
 Teclas predeterminadas de BlastEm: flechas = D-pad, S = B (disparar), D = C (escudo), Enter = START.
 Nota: la línea `Error 127 (ignored)` durante el enlazado es una peculiaridad conocida de SGDK/LTO en Windows y
 no afecta la ROM.

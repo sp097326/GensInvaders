@@ -34,6 +34,7 @@ stage of the game, and the last number is not reset (V0.4.97 was the last of 0.4
 this stage starts at V0.5.98). Build after committing so the
 version matches GitHub. If `version.h` is missing, the game shows `V0.5.DEV`.
 It opens the ROM in BlastEm 0.6.2, installed at `C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe`.
+If BlastEm lives elsewhere on a machine, set the `BLASTEM` environment variable to the full path of `blastem.exe` and `run.bat` uses it instead of the default.
 BlastEm default keys: arrows = D-pad, S = B (shoot), D = C (shield), Enter = START.
 Note: the line `Error 127 (ignored)` during linking is a known SGDK/LTO quirk on Windows and
 does not affect the ROM.

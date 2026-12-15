@@ -3,7 +3,7 @@ rem Ejecuta la ROM de Gens Invaders en BlastEm.
 rem Uso: run.bat          -> solo corre out\rom.bin
 rem      run.bat build    -> genera src\version.h, compila con SGDK y luego corre
 setlocal
-set BLASTEM=C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe
+if "%BLASTEM%"=="" set BLASTEM=C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe
 if "%GDK%"=="" set GDK=C:\tools\SGDK
 cd /d "%~dp0"
 if /i "%~1"=="build" (

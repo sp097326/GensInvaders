@@ -3,6 +3,15 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-12-14 - Ruta de BlastEm configurable en run.bat (AMH + Bimo) - V0.5.101
+
+### Cambiado
+- `run.bat` usa la variable de entorno `BLASTEM` si existe; si no, sigue
+  usando `C:\Tools\BlastEm\blastem-win32-0.6.2\blastem.exe`. Igual que ya
+  se hacía con `GDK`. Permite compilar y probar en máquinas con BlastEm en
+  otra ruta (DELL7KAAMH: `D:\Emuladores\BlastEm\blastem.exe`) sin afectar
+  la LAPDEL7780-AAMH.
+
 ## 2026-12-08 - Giro de 4 pasos de los camarones (AMH + Bimo) - V0.5.100
 
 ### Agregado
