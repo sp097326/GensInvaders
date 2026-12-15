@@ -39,6 +39,12 @@ Teclas predeterminadas de BlastEm: flechas = D-pad, S = B (disparar), D = C (esc
 Nota: la línea `Error 127 (ignored)` durante el enlazado es una peculiaridad conocida de SGDK/LTO en Windows y
 no afecta la ROM.
 
+### Compilación automática (GitHub Actions)
+Cada push y pull request compila la ROM con SGDK 2.11 en GitHub (workflow `.github/workflows/build.yml`).
+Si la compilación falla, el commit aparece con una X roja en la pestaña Actions. Si funciona, la
+ROM queda como artefacto descargable `GensInvaders-rom-V0.5.xx` en la ejecución (se conserva 14 días).
+Ver: https://github.com/sp097326/GensInvaders/actions
+
 ### Compilar en macOS
 Requisitos (macOS, Apple Silicon):
 * Toolchain en `~/Desktop/retrodev/mars-sgdk211/m68k-elf`: GCC 14.2 m68k-elf nativo arm64 más

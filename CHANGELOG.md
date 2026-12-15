@@ -3,6 +3,16 @@
 Registro de cambios del proyecto. Lo más reciente va arriba.
 Detalle de la sesión de junio 2026 en `gensinvaders-session-log.html`.
 
+## 2026-12-15 - Compilación automática con GitHub Actions (AMH + Bimo) - V0.5.102
+
+### Añadido
+- Workflow de GitHub Actions (`.github/workflows/build.yml`) que compila la ROM con
+  SGDK 2.11 en cada push y pull request, y sube `rom.bin` como artefacto
+  descargable (14 días). Sirve para saber si un commit rompió la compilación sin
+  importar desde qué máquina se hizo. Usa la imagen Docker de doragasu
+  (`registry.gitlab.com/doragasu/docker-sgdk:v2.11`) en ubuntu-latest y calcula
+  la versión V0.5.xx igual que `run.bat` y `build.sh`. No cambia los scripts locales.
+
 ## 2026-12-14 - Ruta de BlastEm configurable en run.bat (AMH + Bimo) - V0.5.101
 
 ### Cambiado

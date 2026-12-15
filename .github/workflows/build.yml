@@ -1,0 +1,67 @@
+name: Build ROM
+
+# Compila la ROM de Gens Invaders con SGDK 2.11 en cada push y pull request.
+# Sirve para detectar si un commit rompio la compilacion, sin importar desde
+# que maquina se hizo. La ROM queda como artefacto descargable (14 dias).
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Imagen de doragasu con el toolchain nativo de Linux para SGDK 2.11
+  # (la imagen oficial ghcr.io/stephane-d/sgdk ya no se mantiene).
+  SGDK_IMAGE: registry.gitlab.com/doragasu/docker-sgdk:v2.11
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout (historial completo para contar commits)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # En pull_request GitHub arma un merge commit temporal; se usa el
+          # commit real de la rama para que la version coincida con la local.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Generar src/version.h (misma logica que run.bat y build.sh)
+        run: |
+          BUILD="$(printf '%02d' "$(git rev-list --count HEAD)")"
+          printf '#define GAME_VERSION "V0.5.%s"\r\n' "$BUILD" > src/version.h
+          echo "Version: V0.5.$BUILD"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+
+      - name: Compilar con SGDK 2.11
+        run: |
+          rm -f out/src/*.o
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/m68k "$SGDK_IMAGE"
+
+      - name: Verificar la ROM
+        run: |
+          test -f out/rom.bin
+          SIZE="$(stat -c %s out/rom.bin)"
+          echo "out/rom.bin: $SIZE bytes"
+          test "$SIZE" -eq 393216
+          cp out/rom.bin "GensInvaders-V0.5.$BUILD.bin"
+          {
+            echo "### Gens Invaders V0.5.$BUILD"
+            echo "Commit: \`${GITHUB_SHA::7}\`. ROM de $SIZE bytes. Descarga el artefacto de esta ejecucion."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir ROM como artefacto
+        uses: actions/upload-artifact@v7
+        with:
+          name: GensInvaders-rom-V0.5.${{ env.BUILD }}
+          path: GensInvaders-V0.5.${{ env.BUILD }}.bin
+          retention-days: 14
+          if-no-files-found: error
